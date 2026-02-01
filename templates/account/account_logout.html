@@ -1,0 +1,72 @@
+{% extends 'partials/base.html' %}
+{% load static %}
+
+{% block title %}Cerrar Sesión | Liser{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-100 to-white py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-md w-full space-y-8">
+        
+        <!-- Logo y título -->
+        <div class="text-center">
+            <img src="https://visitarmerida.info/wp-content/uploads/liser-negro.png" 
+                 alt="Liser Logo" 
+                 class="mx-auto h-16 w-auto mb-6">
+            <h2 class="text-3xl font-bold text-gray-900">
+                ¿Cerrar sesión?
+            </h2>
+            <p class="mt-2 text-sm text-gray-600">
+                Estás a punto de salir de tu cuenta
+            </p>
+        </div>
+
+        <!-- Confirmación -->
+        <div class="bg-white rounded-2xl shadow-xl p-8 border border-gray-100">
+            <div class="text-center mb-6">
+                <div class="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-yellow-100 mb-4">
+                    <svg class="h-8 w-8 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                    </svg>
+                </div>
+                <p class="text-gray-700">
+                    ¿Estás seguro de que quieres cerrar tu sesión?
+                </p>
+            </div>
+
+            <form method="POST" action="{% url 'account_logout' %}" class="space-y-4">
+                {% csrf_token %}
+                
+                <div class="grid grid-cols-2 gap-3">
+                    <!-- Botón Cancelar -->
+                    <a href="{% url 'lists:baglist_editor' %}"
+                       class="w-full inline-flex justify-center py-3 px-4 border border-gray-300 rounded-lg text-sm font-semibold text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-300 transition">
+                        Cancelar
+                    </a>
+
+                    <!-- Botón Confirmar -->
+                    <button type="submit"
+                            class="w-full inline-flex justify-center py-3 px-4 border border-transparent rounded-lg text-sm font-semibold text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 transition shadow-lg hover:shadow-xl">
+                        Cerrar sesión
+                    </button>
+                </div>
+            </form>
+
+            <!-- Info adicional -->
+            <div class="mt-6 pt-6 border-t border-gray-200">
+                <p class="text-xs text-center text-gray-500">
+                    Tus listas y datos se guardarán de forma segura.
+                    Podrás volver en cualquier momento.
+                </p>
+            </div>
+        </div>
+
+        <!-- Link alternativo -->
+        <p class="text-center text-sm text-gray-600">
+            <a href="{% url 'lists:baglist_editor' %}" 
+               class="font-medium text-[#315C95] hover:text-[#244571] transition">
+                ← Volver al editor
+            </a>
+        </p>
+    </div>
+</div>
+{% endblock %}
